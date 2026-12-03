@@ -1,8 +1,8 @@
 import json,os,re
 W=lambda s:re.findall(r'\w+',s)
 N=lambda s:[w for w in W(s)if w!='I'and w[0].isupper()]
-S=lambda s:' '.join(w.lower()for w in W(s))
-D={'h':'yay','s':'sorry','t':'rest','x':'breathe','g':'vent','e':'thrilling','l':'company','b':'game'}
+S=lambda s:' '.join(map(str.lower,W(s)))
+D=dict(zip('hstxgelb','yay sorry rest breathe vent thrilling company game'.split()))
 os.umask(0o022);os.makedirs('/output',exist_ok=1)
 for f in os.listdir('/input'):
  if f[-3:]=='.in':
